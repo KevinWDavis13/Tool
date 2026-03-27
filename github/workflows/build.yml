@@ -1,0 +1,32 @@
+name: Build TSSR Tool EXE
+
+on:
+  push:
+    branches: [ "main" ] # Chạy mỗi khi bạn update code
+
+jobs:
+  build:
+    runs-on: windows-latest # Chạy trên máy chủ Windows của GitHub
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install Pillow pywin32 pyinstaller
+
+    - name: Build with PyInstaller
+      run: |
+        pyinstaller --noconsole --onefile main.py
+
+    - name: Upload EXE
+      uses: actions/upload-artifact@v4
+      with:
+        name: TSSR-Tool-EXE
+        path: dist/main.exe
